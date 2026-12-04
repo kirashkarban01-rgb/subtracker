@@ -1,4 +1,4 @@
-# subtracker
+# SubTracker
 Менеджер підписок та регулярних витрат
 
 **Стек:** React, Vite, TypeScript.
