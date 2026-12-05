@@ -1,0 +1,7 @@
+@use 'variables' as *;
+
+@mixin container {
+  max-width: $container-width;
+  margin-inline: auto;
+  padding: $space-lg $space-md;
+}
