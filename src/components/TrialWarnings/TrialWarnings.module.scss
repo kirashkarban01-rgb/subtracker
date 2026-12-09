@@ -1,0 +1,19 @@
+@use '../../styles/variables' as *;
+
+.warning {
+  padding: $space-md;
+  color: $color-warning;
+  background: $color-warning-bg;
+  border-left: 4px solid $color-warning;
+  border-radius: $radius;
+}
+
+.title {
+  display: block;
+  margin-bottom: $space-sm;
+}
+
+.list {
+  margin: 0;
+  padding-left: $space-md;
+}

@@ -3,14 +3,24 @@
 
 .page {
   @include container;
+
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
 }
 
-.title {
-  margin: 0 0 $space-sm;
-  color: $color-primary;
+.grid {
+  display: grid;
+  gap: $space-md;
+
+  @media (min-width: $breakpoint-md) {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
 }
 
-.subtitle {
-  margin: 0;
-  color: $color-text-muted;
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
 }
