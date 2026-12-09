@@ -1,0 +1,50 @@
+import type { Subscription } from '../types/subscription';
+
+export const mockSubscriptions: Subscription[] = [
+  {
+    id: '1',
+    name: 'Netflix',
+    price: 9.99,
+    period: 'monthly',
+    billingDate: '2026-12-15',
+    category: 'entertainment',
+    hasTrial: false,
+  },
+  {
+    id: '2',
+    name: 'Spotify',
+    price: 4.99,
+    period: 'monthly',
+    billingDate: '2026-12-20',
+    category: 'music',
+    hasTrial: false,
+  },
+  {
+    id: '3',
+    name: 'Notion',
+    price: 96,
+    period: 'yearly',
+    billingDate: '2027-03-01',
+    category: 'software',
+    hasTrial: false,
+  },
+  {
+    id: '4',
+    name: 'Duolingo Plus',
+    price: 6.99,
+    period: 'monthly',
+    billingDate: '2026-12-25',
+    category: 'education',
+    hasTrial: true,
+    trialEndDate: '2026-12-11',
+  },
+  {
+    id: '5',
+    name: 'iCloud 200 GB',
+    price: 35.88,
+    period: 'yearly',
+    billingDate: '2027-01-10',
+    category: 'cloud',
+    hasTrial: false,
+  },
+];
