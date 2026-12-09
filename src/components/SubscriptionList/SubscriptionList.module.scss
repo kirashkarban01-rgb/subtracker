@@ -1,0 +1,75 @@
+@use '../../styles/variables' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-md;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-md;
+  background: $color-surface;
+  border-radius: $radius;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 160px;
+}
+
+.name {
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 13px;
+  color: $color-text-muted;
+}
+
+.price {
+  font-weight: 600;
+  color: $color-primary;
+}
+
+.actions {
+  display: flex;
+  gap: $space-sm;
+}
+
+.edit,
+.delete {
+  padding: 6px $space-md;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: $space-sm;
+}
+
+.edit {
+  color: $color-text;
+  background: $color-bg;
+}
+
+.delete {
+  color: $color-surface;
+  background: $color-danger;
+}
+
+.empty {
+  padding: $space-md;
+  color: $color-text-muted;
+  text-align: center;
+  background: $color-surface;
+  border-radius: $radius;
+}
