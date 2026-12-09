@@ -9,14 +9,7 @@ import {
 import { validate, type FormErrors } from './validate';
 import styles from './SubscriptionForm.module.scss';
 
-const CATEGORY_LABELS: Record<SubscriptionCategory, string> = {
-  entertainment: 'Розваги',
-  music: 'Музика',
-  software: 'Софт',
-  education: 'Навчання',
-  cloud: 'Хмара',
-  other: 'Інше',
-};
+import { CATEGORY_LABELS } from '../../utils/labels';
 
 const EMPTY_VALUES: SubscriptionInput = {
   name: '',
