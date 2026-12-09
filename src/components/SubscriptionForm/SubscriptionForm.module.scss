@@ -1,0 +1,71 @@
+@use '../../styles/variables' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-md;
+  background: $color-surface;
+  border-radius: $radius;
+}
+
+.title {
+  margin: 0;
+  color: $color-primary;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  color: $color-text-muted;
+
+  input,
+  select {
+    padding: $space-sm;
+    font: inherit;
+    color: $color-text;
+    border: 1px solid $color-text-muted;
+    border-radius: $space-sm;
+  }
+}
+
+.checkbox {
+  display: flex;
+  gap: $space-sm;
+  align-items: center;
+}
+
+.error {
+  font-size: 13px;
+  color: $color-danger;
+}
+
+.actions {
+  display: flex;
+  gap: $space-sm;
+}
+
+.submit,
+.cancel {
+  padding: $space-sm $space-md;
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: $space-sm;
+}
+
+.submit {
+  color: $color-surface;
+  background: $color-primary;
+
+  &:hover {
+    background: $color-primary-dark;
+  }
+}
+
+.cancel {
+  color: $color-text;
+  background: $color-bg;
+}
