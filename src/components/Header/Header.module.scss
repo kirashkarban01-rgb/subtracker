@@ -1,0 +1,32 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.header {
+  background: $color-surface;
+  border-bottom: 1px solid rgb(0 0 0 / 8%);
+}
+
+.inner {
+  @include container;
+
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block: $space-md;
+
+  @media (min-width: $breakpoint-md) {
+    flex-direction: row;
+    align-items: baseline;
+    gap: $space-md;
+  }
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $color-primary;
+}
+
+.tagline {
+  color: $color-text-muted;
+}

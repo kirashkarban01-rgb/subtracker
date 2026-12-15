@@ -1,0 +1,42 @@
+@use '../../styles/variables' as *;
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  gap: $space-md;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: $space-sm;
+  border-bottom: 1px solid rgb(0 0 0 / 6%);
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+.name {
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 0.875rem;
+  color: $color-text-muted;
+}
+
+.price {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.empty {
+  margin: 0;
+  color: $color-text-muted;
+}
