@@ -7,7 +7,13 @@ import TrialWarnings from '../components/TrialWarnings/TrialWarnings';
 import UpcomingCharges from '../components/UpcomingCharges/UpcomingCharges';
 import { useSubscriptions } from '../hooks/useSubscriptions';
 import type { Subscription, SubscriptionInput } from '../types/subscription';
+import { getSubscriptionTotals } from '../utils/subscriptionTotals';
 import styles from './HomePage.module.scss';
+
+const formatTotal = new Intl.NumberFormat('uk-UA', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
 
 function toInput(s: Subscription): SubscriptionInput {
   return {
@@ -24,6 +30,7 @@ function toInput(s: Subscription): SubscriptionInput {
 export default function HomePage() {
   const { subscriptions, addSubscription, updateSubscription, deleteSubscription } = useSubscriptions();
   const [editing, setEditing] = useState<Subscription | null>(null);
+  const { monthly, yearly } = getSubscriptionTotals(subscriptions);
 
   const handleSubmit = (values: SubscriptionInput) => {
     if (editing) {
@@ -48,6 +55,18 @@ export default function HomePage() {
         <TrialWarnings subscriptions={subscriptions} />
         <div className={styles.grid}>
           <div className={styles.column}>
+            <Section title="Підсумки витрат">
+              <dl>
+                <div>
+                  <dt>За місяць</dt>
+                  <dd>{formatTotal.format(monthly)}</dd>
+                </div>
+                <div>
+                  <dt>За рік</dt>
+                  <dd>{formatTotal.format(yearly)}</dd>
+                </div>
+              </dl>
+            </Section>
             <Section title="Підписки">
               <SubscriptionList subscriptions={subscriptions} onEdit={setEditing} onDelete={handleDelete} />
             </Section>
