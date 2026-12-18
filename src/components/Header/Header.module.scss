@@ -2,31 +2,140 @@
 @use '../../styles/mixins' as *;
 
 .header {
-  background: $color-surface;
-  border-bottom: 1px solid rgb(0 0 0 / 8%);
+  border-bottom: 1px solid $color-border;
+  background: $color-bg;
+
+  &::after {
+    display: block;
+    height: 2px;
+    background: url('../../assets/violet-gradient.png') center / 100% auto;
+    content: '';
+  }
 }
 
 .inner {
   @include container;
 
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding-block: $space-md;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px 16px;
+  padding-block: 12px;
 
   @media (min-width: $breakpoint-md) {
-    flex-direction: row;
-    align-items: baseline;
-    gap: $space-md;
+    grid-template-columns: minmax(0, 1fr) auto auto;
   }
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: $color-primary;
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: $color-text;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  text-decoration: none;
+  transform-origin: left center;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 200ms ease-out;
+
+    &:focus-visible {
+      transform: scale(1.045);
+    }
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      transform: scale(1.045);
+    }
+  }
 }
 
-.tagline {
+.mark {
+  width: 15px;
+  height: 15px;
+  border: 2px solid $color-primary-dark;
+  border-radius: 4px;
+  background: $color-selected;
+  box-shadow: 0 0 15px rgb(172 114 255 / 48%);
+  transform: rotate(45deg);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  background: $color-surface;
+  grid-column: 1 / -1;
+  justify-self: start;
+
+  @media (min-width: $breakpoint-md) {
+    grid-column: auto;
+  }
+
+  a {
+    padding: 7px clamp(8px, 1.5vw, 16px);
+    border-radius: 8px;
+    color: $color-text-muted;
+    font-size: 0.875rem;
+    font-weight: 750;
+    text-decoration: none;
+
+    &:hover,
+    &[aria-current='page'] {
+      color: $color-text;
+      background: $color-selected;
+    }
+  }
+}
+
+.currency {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1;
+  align-items: center;
+  gap: 6px;
   color: $color-text-muted;
+  font-size: 0.8rem;
+  font-weight: 750;
+
+  @media (min-width: $breakpoint-md) {
+    grid-column: 3;
+  }
+
+  select {
+    @include control;
+
+    min-height: 36px;
+    padding: 4px 8px;
+    color: $color-primary-dark;
+    background: $color-surface;
+    font-weight: 750;
+  }
+}
+
+.nav .profile {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 10rem;
+  align-items: center;
+  gap: 6px;
+  padding-block: 4px;
+
+  span:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (width <= 400px) {
+    max-width: 8rem;
+  }
 }

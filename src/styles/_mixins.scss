@@ -3,5 +3,57 @@
 @mixin container {
   max-width: $container-width;
   margin-inline: auto;
-  padding: $space-lg $space-md;
+  padding: clamp(20px, 3vw, 36px) clamp(14px, 3vw, 32px);
+}
+
+@mixin panel {
+  border: 1px solid $color-border;
+  border-radius: $radius;
+  background: $color-surface;
+}
+
+@mixin control {
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid $color-border;
+  border-radius: 9px;
+  color: $color-text;
+  background: $color-input;
+  font: inherit;
+
+  &:hover {
+    border-color: $color-text-muted;
+  }
+
+  &:focus {
+    border-color: $color-primary;
+  }
+}
+
+@mixin button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid $color-border;
+  border-radius: 9px;
+  color: $color-text;
+  background: $color-raised;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+  }
+}
+
+@mixin primary-button {
+  @include button;
+
+  border-color: transparent;
+  color: $color-action-text;
+  background: $color-action;
+
+  &:hover:not(:disabled) {
+    background: $color-action-hover;
+  }
 }

@@ -11,6 +11,9 @@
     "lint:styles": "stylelint \"src/**/*.scss\""
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@supabase/supabase-js": "^2.120.1",
     "date-fns": "^4.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

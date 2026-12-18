@@ -1,0 +1,13 @@
+@use '../../styles/variables' as *;
+
+.notes {
+  display: grid;
+  gap: 5px;
+  margin-top: 10px;
+  color: $color-text-muted;
+  font-size: 0.8rem;
+
+  p {
+    margin: 0;
+  }
+}

@@ -6,9 +6,39 @@
   box-sizing: border-box;
 }
 
+html {
+  color-scheme: dark;
+}
+
 body {
+  min-width: 320px;
   margin: 0;
-  font-family: $font-family;
   color: $color-text;
   background: $color-bg;
+  font-family: $font-family;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+a {
+  color: $color-primary;
+}
+
+:focus-visible {
+  outline: 2px solid $color-primary-dark;
+  outline-offset: 3px;
+}
+
+input:is([type='checkbox'], [type='radio']) {
+  accent-color: $color-action;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+::selection {
+  color: $color-action-text;
+  background: $color-primary-dark;
 }

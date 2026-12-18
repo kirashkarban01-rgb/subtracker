@@ -1,0 +1,64 @@
+.avatar {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 9px;
+  color: var(--avatar-ink, #e0c8ff);
+  background: var(--avatar-bg, #402568);
+  font-family: system-ui, sans-serif;
+  line-height: 1;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.nav {
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+
+.option {
+  width: 30px;
+  height: 30px;
+  font-size: 1.2rem;
+}
+
+.preview {
+  width: 52px;
+  height: 52px;
+  font-size: 1.8rem;
+}
+
+[data-avatar='moon'] {
+  --avatar-ink: #d3ddff;
+  --avatar-bg: #263568;
+}
+
+[data-avatar='music'] {
+  --avatar-ink: #a4ffe4;
+  --avatar-bg: #183e39;
+}
+
+[data-avatar='bolt'] {
+  --avatar-ink: #ffe091;
+  --avatar-bg: #493416;
+}
+
+[data-avatar='flower'] {
+  --avatar-ink: #ffc1e6;
+  --avatar-bg: #512343;
+}
+
+[data-avatar='diamond'] {
+  --avatar-ink: #b7f4ff;
+  --avatar-bg: #1c3c4c;
+}
