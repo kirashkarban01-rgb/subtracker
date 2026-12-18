@@ -1,4 +1,4 @@
-import { addMonths, addYears, differenceInCalendarDays, isValid, parseISO, startOfDay } from 'date-fns';
+import { addMonths, addYears, differenceInCalendarDays, isSameMonth, isValid, parseISO, startOfDay, startOfMonth } from 'date-fns';
 import type { BillingPeriod, Subscription } from '../types/subscription';
 
 export interface UpcomingCharge {
@@ -53,4 +53,31 @@ export function formatDaysLeft(daysLeft: number): string {
   if (daysLeft === 0) return 'сьогодні';
   if (daysLeft === 1) return 'завтра';
   return `через ${daysLeft} дн.`;
+}
+
+export interface CalendarEvent {
+  subscription: Subscription;
+  date: Date;
+  kind: 'charge' | 'trial';
+}
+
+export function getCalendarEvents(subscriptions: Subscription[], month: Date): CalendarEvent[] {
+  const monthStart = startOfMonth(month);
+  const events: CalendarEvent[] = [];
+
+  for (const subscription of subscriptions) {
+    const chargeDate = getNextBillingDate(subscription.billingDate, subscription.period, monthStart);
+    if (isSameMonth(chargeDate, monthStart)) {
+      events.push({ subscription, date: chargeDate, kind: 'charge' });
+    }
+
+    if (subscription.hasTrial && subscription.trialEndDate) {
+      const trialEnd = parseISO(subscription.trialEndDate);
+      if (isSameMonth(trialEnd, monthStart)) {
+        events.push({ subscription, date: trialEnd, kind: 'trial' });
+      }
+    }
+  }
+
+  return events.sort((left, right) => left.date.getTime() - right.date.getTime());
 }

@@ -1,0 +1,17 @@
+@media (prefers-reduced-motion: no-preference) {
+  .view:not([hidden]) {
+    animation: enter-view 220ms ease-out;
+  }
+}
+
+@keyframes enter-view {
+  from {
+    opacity: 0.3;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,75 +1,103 @@
 @use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
 
 .list {
-  display: flex;
-  flex-direction: column;
-  gap: $space-sm;
+  display: grid;
+  gap: 8px;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 
 .item {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $space-md;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  padding: $space-md;
-  background: $color-surface;
-  border-radius: $radius;
+  gap: 10px 12px;
+  padding: 12px;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+  background: $color-input;
+
+  @media (width <= 400px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  @media (width >= 1024px) {
+    grid-template-columns: minmax(0, 1fr) minmax(86px, auto) auto;
+  }
+}
+
+.identity {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
 }
 
 .info {
   display: flex;
-  flex: 1;
+  min-width: 0;
   flex-direction: column;
-  gap: 4px;
-  min-width: 160px;
+  gap: 2px;
+  overflow-wrap: anywhere;
 }
 
 .name {
-  font-weight: 600;
+  font-weight: 800;
 }
 
 .meta {
-  font-size: 13px;
   color: $color-text-muted;
+  font-size: 0.8125rem;
 }
 
 .price {
-  font-weight: 600;
-  color: $color-primary;
+  color: $color-primary-dark;
+  font-family: $font-numbers;
+  font-size: 0.8rem;
+  text-align: end;
+  overflow-wrap: anywhere;
+
+  @media (width <= 400px) {
+    padding-inline-start: 41px;
+    text-align: start;
+  }
 }
 
 .actions {
   display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
   gap: $space-sm;
+
+  @media (width >= 1024px) {
+    grid-column: auto;
+  }
 }
 
 .edit,
 .delete {
-  padding: 6px $space-md;
-  font: inherit;
-  cursor: pointer;
-  border: 0;
-  border-radius: $space-sm;
-}
+  @include button;
 
-.edit {
-  color: $color-text;
-  background: $color-bg;
+  min-height: 34px;
+  padding: 5px 9px;
+  font-size: 0.8125rem;
 }
 
 .delete {
-  color: $color-surface;
-  background: $color-danger;
+  border-color: #583447;
+  color: $color-danger;
+  background: $color-danger-bg;
 }
 
 .empty {
-  padding: $space-md;
+  margin: 0;
+  padding: 22px 12px;
+  border: 1px dashed $color-border;
+  border-radius: 10px;
   color: $color-text-muted;
+  background: $color-input;
   text-align: center;
-  background: $color-surface;
-  border-radius: $radius;
 }

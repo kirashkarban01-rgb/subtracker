@@ -1,13 +1,16 @@
 @use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
 
 .section {
-  padding: $space-md;
-  background: $color-surface;
-  border-radius: $radius;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+  @include panel;
+
+  min-width: 0;
+  padding: clamp(14px, 2.15vw, 24px);
 }
 
 .title {
   margin: 0 0 $space-md;
-  font-size: 1.125rem;
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
 }

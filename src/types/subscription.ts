@@ -1,3 +1,5 @@
+import type { Currency } from '../utils/currency';
+
 export const SUBSCRIPTION_CATEGORIES = [
   'entertainment',
   'music',
@@ -15,6 +17,7 @@ export interface Subscription {
   id: string;
   name: string;
   price: number;
+  currency?: Currency;
   period: BillingPeriod;
   billingDate: string;
   category: SubscriptionCategory;
@@ -23,3 +26,10 @@ export interface Subscription {
 }
 
 export type SubscriptionInput = Omit<Subscription, 'id'>;
+
+export interface SubscriptionStore {
+  subscriptions: Subscription[];
+  addSubscription: (input: SubscriptionInput) => void | Promise<void>;
+  updateSubscription: (id: string, input: SubscriptionInput) => void | Promise<void>;
+  deleteSubscription: (id: string) => void | Promise<void>;
+}

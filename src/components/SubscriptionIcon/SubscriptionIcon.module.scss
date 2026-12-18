@@ -1,0 +1,35 @@
+@use '../../styles/variables' as *;
+
+.icon {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border: 1px solid $color-border;
+  border-radius: 9px;
+  background: $color-raised;
+
+  img {
+    display: block;
+    object-fit: contain;
+  }
+}
+
+.generic {
+  display: block;
+  width: 16px;
+  height: 12px;
+  border: 1.5px solid $color-primary-dark;
+  border-radius: 3px;
+  background: linear-gradient(transparent 28%, $color-primary-dark 28% 42%, transparent 42%);
+
+  &::after {
+    display: block;
+    width: 4px;
+    height: 1px;
+    margin: 6px 0 0 2px;
+    background: $color-primary-dark;
+    content: '';
+  }
+}

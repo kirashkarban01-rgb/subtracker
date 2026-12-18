@@ -1,23 +1,25 @@
-// Кольори
-$color-primary: #863bff;
-$color-primary-dark: #6a2ad4;
-$color-bg: #f7f5ff;
-$color-surface: #fff;
-$color-text: #1f1b2e;
-$color-text-muted: #6b6680;
-$color-danger: #d93a3a;
-
-// Відступи
+$color-bg: #0a090f;
+$color-surface: #14121d;
+$color-raised: #1c1829;
+$color-input: #100e19;
+$color-border: #332b43;
+$color-text: #f7f3ff;
+$color-text-muted: #b6adc7;
+$color-primary: #bf9bff;
+$color-primary-dark: #d3baff;
+$color-action: #a77af8;
+$color-action-hover: #c4a4ff;
+$color-action-text: #1a0e2e;
+$color-selected: #382657;
+$color-danger: #ffaabf;
+$color-danger-bg: #351c2a;
+$color-warning: #ffce86;
+$color-warning-bg: #2b211b;
 $space-sm: 8px;
 $space-md: 16px;
 $space-lg: 32px;
-
-// Інше
-$radius: 12px;
-$container-width: 960px;
-$font-family: system-ui, sans-serif;
-
-// Попередження та адаптивність
-$color-warning: #8a4b00;
-$color-warning-bg: #fff4e0;
+$radius: 16px;
+$container-width: 1200px;
 $breakpoint-md: 768px;
+$font-family: 'Manrope Variable', system-ui, sans-serif;
+$font-numbers: 'IBM Plex Mono', ui-monospace, monospace;
